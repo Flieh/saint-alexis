@@ -12,9 +12,10 @@ $(function () {
 
     return Promise.all([
       $.get('pages/carte.html'),
-      $.get('pages/plan.html')
-    ]).then(function ([carte, plan]) {
-      setupButtons(accueil, carte, plan);
+      $.get('pages/plan.html'),
+      $.get('pages/nouvelles.html')
+    ]).then(function ([carte, plan, nouvelles]) {
+      setupButtons(accueil, carte, plan, nouvelles);
     });
   });
 
@@ -28,11 +29,16 @@ $(function () {
     $('.flexslider').removeClass('hidden');
   }
 
-  function setupButtons(accueil, carte, plan) {
+  function setupButtons(accueil, carte, plan, nouvelles) {
     $('#accueil button').on('click', function () {
       updateButtons('#accueil');
       $('main').html(accueil);
       initSlider('.slides > img');
+    });
+
+    $('#nouvelles button').on('click', function () {
+      updateButtons('#nouvelles');
+      $('main').html(nouvelles);
     });
 
     $('#la-carte button').on('click', function () {
