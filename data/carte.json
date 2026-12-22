@@ -1,9 +1,24 @@
 {
   "menus": [
-    { "title": "Carte 1", "pdf": "/assets/carte/carte-1.pdf" },
-    { "title": "Carte 2", "pdf": "/assets/carte/carte-2.pdf" },
-    { "title": "Carte 3", "pdf": "/assets/carte/carte-3.pdf" },
-    { "title": "Carte 4", "pdf": "/assets/carte/carte-4.pdf" },
-    { "title": "Carte 5", "pdf": "/assets/carte/carte-5.pdf" }
+    {
+      "title": "Carte 2",
+      "pdf": "/assets/carte/carte-2.pdf"
+    },
+    {
+      "title": "Carte 1",
+      "pdf": "/assets/carte/carte-1.pdf"
+    },
+    {
+      "title": "Carte 3",
+      "pdf": "/assets/carte/carte-3.pdf"
+    },
+    {
+      "title": "Carte 4",
+      "pdf": "/assets/carte/carte-4.pdf"
+    },
+    {
+      "title": "Carte 5",
+      "pdf": "/assets/carte/carte-5.pdf"
+    }
   ]
 }
