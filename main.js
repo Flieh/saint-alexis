@@ -5,6 +5,14 @@ $(function () {
     return $.get('pages/nav.html');
   }).then(function (nav) {
     $('nav').html(nav);
+    // Hide the Actualités button when there are no posts.
+    $.getJSON('data/nouvelles.json').then(function (data) {
+      if (!(data.posts || []).length) {
+        $('#nouvelles').hide();
+      }
+    }, function () {
+      $('#nouvelles').hide();
+    });
     return $.get('pages/accueil.html');
   }).then(function (accueil) {
     $('main').html(accueil);
