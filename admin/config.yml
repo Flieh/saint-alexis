@@ -11,7 +11,7 @@ public_folder: /assets/nouvelles
 
 collections:
   - name: nouvelles
-    label: Nouvelles
+    label: Actualités
     files:
       - name: nouvelles
         label: Nos nouvelles
