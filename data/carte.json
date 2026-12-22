@@ -1,12 +1,12 @@
 {
   "menus": [
     {
-      "title": "Carte 2",
-      "pdf": "/assets/carte/carte-2.pdf"
-    },
-    {
       "title": "Carte 1",
       "pdf": "/assets/carte/carte-1.pdf"
+    },
+    {
+      "title": "Carte 2",
+      "pdf": "/assets/carte/carte-2.pdf"
     },
     {
       "title": "Carte 3",
