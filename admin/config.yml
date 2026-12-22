@@ -47,3 +47,22 @@ collections:
             fields:
               - { label: Titre, name: title, widget: string }
               - { label: PDF, name: pdf, widget: file, choose_url: false, hint: "Un nom de fichier identique à un PDF existant le remplace." }
+
+  - name: accueil
+    label: Accueil
+    files:
+      - name: slides
+        label: Photos de l'accueil
+        file: data/slides.json
+        format: json
+        media_folder: /assets/archive
+        public_folder: /assets/archive
+        fields:
+          - label: Photos
+            label_singular: Photo
+            name: slides
+            widget: list
+            summary: "{{fields.image}}"
+            hint: "Photos affichées dans le diaporama de l'accueil (ordre aléatoire). Choisissez une photo déjà dans l'archive ou téléversez-en une nouvelle (JPG). Retirer une photo de la liste ne la supprime pas de l'archive."
+            fields:
+              - { label: Photo, name: image, widget: image, choose_url: false }

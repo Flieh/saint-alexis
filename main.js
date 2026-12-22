@@ -8,7 +8,7 @@ $(function () {
     return $.get('pages/accueil.html');
   }).then(function (accueil) {
     $('main').html(accueil);
-    initSlider('.slides > img');
+    renderSlides();
 
     return Promise.all([
       $.get('pages/carte.html'),
@@ -33,7 +33,7 @@ $(function () {
     $('#accueil button').on('click', function () {
       updateButtons('#accueil');
       $('main').html(accueil);
-      initSlider('.slides > img');
+      renderSlides();
     });
 
     $('#nouvelles button').on('click', function () {
@@ -58,6 +58,17 @@ $(function () {
         animation: 'slide'
       });
       $('.flexslider').removeClass('hidden');
+    });
+  }
+
+  // Slider photos are chosen through /admin and stored in data/slides.json.
+  function renderSlides() {
+    $.getJSON('data/slides.json').then(function (data) {
+      var $slides = $('.slides');
+      (data.slides || []).forEach(function (slide) {
+        $slides.append($('<img>').attr('src', slide.image.replace(/^\//, '')));
+      });
+      initSlider('.slides > img');
     });
   }
 
