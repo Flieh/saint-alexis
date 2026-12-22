@@ -1,0 +1,66 @@
+name: Generate menu JPGs
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'assets/carte/*.pdf'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  jpg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install poppler
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Generate JPGs for added, changed and removed PDFs
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -e
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            ls assets/carte/*.pdf > /tmp/changed.txt
+            : > /tmp/deleted.txt
+          else
+            base="$BEFORE"
+            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$base" 2>/dev/null; then
+              base=$(git rev-parse HEAD^)
+            fi
+            git diff --name-only --diff-filter=AM "$base" HEAD -- 'assets/carte/*.pdf' > /tmp/changed.txt
+            git diff --name-only --diff-filter=D "$base" HEAD -- 'assets/carte/*.pdf' > /tmp/deleted.txt
+          fi
+
+          while IFS= read -r pdf; do
+            [ -n "$pdf" ] || continue
+            out="${pdf%.pdf}"
+            pdftoppm -jpeg -jpegopt quality=85 -r 150 -f 1 -l 1 -singlefile "$pdf" "$out"
+            echo "Generated $out.jpg"
+          done < /tmp/changed.txt
+
+          while IFS= read -r pdf; do
+            [ -n "$pdf" ] || continue
+            rm -f "${pdf%.pdf}.jpg"
+            echo "Removed ${pdf%.pdf}.jpg"
+          done < /tmp/deleted.txt
+
+      - name: Commit JPGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/carte
+          if git diff --cached --quiet; then
+            echo "No JPG changes"
+            exit 0
+          fi
+          git commit -m "Generate menu JPGs from PDFs"
+          git pull --rebase
+          git push

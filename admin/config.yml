@@ -27,3 +27,23 @@ collections:
               - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
               - { label: Titre, name: title, widget: string }
               - { label: Texte, name: body, widget: text, hint: "Laissez une ligne vide pour séparer les paragraphes." }
+
+  - name: carte
+    label: La carte
+    files:
+      - name: carte
+        label: Les cartes (PDF)
+        file: data/carte.json
+        format: json
+        media_folder: /assets/carte
+        public_folder: /assets/carte
+        fields:
+          - label: Cartes
+            label_singular: Carte
+            name: menus
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "L'ordre de la liste est l'ordre du diaporama (glisser pour réordonner). L'image d'aperçu est créée automatiquement à partir du PDF, environ 1 minute après la publication."
+            fields:
+              - { label: Titre, name: title, widget: string }
+              - { label: PDF, name: pdf, widget: file, choose_url: false, hint: "Un nom de fichier identique à un PDF existant le remplace." }
