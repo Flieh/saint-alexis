@@ -39,6 +39,7 @@ $(function () {
     $('#nouvelles button').on('click', function () {
       updateButtons('#nouvelles');
       $('main').html(nouvelles);
+      renderPosts();
     });
 
     $('#la-carte button').on('click', function () {
@@ -61,6 +62,32 @@ $(function () {
         animation: 'slide'
       });
       $('.flexslider').removeClass('hidden');
+    });
+  }
+
+  // Posts are edited through /admin and stored in data/nouvelles.json
+  function renderPosts() {
+    $.getJSON('data/nouvelles.json').then(function (data) {
+      var posts = (data.posts || []).slice().sort(function (a, b) {
+        return a.date < b.date ? 1 : -1;
+      });
+      var $posts = $('#posts').empty();
+      posts.forEach(function (post) {
+        var $article = $('<article class="margin-bottom">');
+        $article.append($('<h3 class="h3">').text(post.title));
+        var date = new Date(post.date + 'T00:00:00');
+        $article.append($('<p class="text-muted">').append(
+          $('<time>').attr('datetime', post.date).text(
+            date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+          )
+        ));
+        (post.body || '').split(/\n\s*\n/).forEach(function (paragraph) {
+          if (paragraph.trim()) {
+            $article.append($('<p>').text(paragraph.trim()));
+          }
+        });
+        $posts.append($article);
+      });
     });
   }
 

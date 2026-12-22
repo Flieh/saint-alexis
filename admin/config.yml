@@ -1,0 +1,29 @@
+backend:
+  name: github
+  repo: Flieh/saint-alexis
+  branch: master
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+locale: fr
+media_folder: assets/nouvelles
+public_folder: /assets/nouvelles
+
+collections:
+  - name: nouvelles
+    label: Nouvelles
+    files:
+      - name: nouvelles
+        label: Nos nouvelles
+        file: data/nouvelles.json
+        format: json
+        fields:
+          - label: Articles
+            label_singular: Article
+            name: posts
+            widget: list
+            summary: "{{fields.date}} - {{fields.title}}"
+            fields:
+              - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: Titre, name: title, widget: string }
+              - { label: Texte, name: body, widget: text, hint: "Laissez une ligne vide pour séparer les paragraphes." }
