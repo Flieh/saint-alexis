@@ -1,9 +1,3 @@
 {
-  "posts": [
-    {
-      "title": "Premiers pas",
-      "body": "Bonjour et bienvenue !!",
-      "date": "2026-12-22"
-    }
-  ]
+  "posts": []
 }
