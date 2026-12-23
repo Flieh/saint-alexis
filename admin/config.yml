@@ -50,6 +50,7 @@ collections:
               - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
               - { label: Titre, name: title, widget: string }
               - { label: Texte, name: body, widget: text, hint: "Laissez une ligne vide pour séparer les paragraphes." }
+              - { label: Image, name: image, widget: image, required: false, choose_url: false, media_folder: /assets/jpg, public_folder: /assets/jpg, hint: "Facultatif. Choisissez une image existante ou téléversez-en une nouvelle (JPG)." }
 
   - name: carte
     label: La carte

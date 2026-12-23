@@ -116,6 +116,9 @@ $(function () {
             date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
           )
         ));
+        if (post.image) {
+          $article.append($('<img class="img-responsive margin-bottom">').attr('src', post.image.replace(/^\//, '')).attr('alt', post.title));
+        }
         (post.body || '').split(/\n\s*\n/).forEach(function (paragraph) {
           if (paragraph.trim()) {
             $article.append($('<p>').text(paragraph.trim()));
