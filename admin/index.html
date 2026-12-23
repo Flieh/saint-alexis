@@ -32,20 +32,6 @@
             new MutationObserver(shorten).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
         })();
     </script>
-    <script>
-        // Each collection holds a single file: go straight to it.
-        (function () {
-            var files = { accueil: 'slides', nouvelles: 'nouvelles', carte: 'carte' };
-            function redirect() {
-                var m = location.hash.match(/^#\/collections\/([^\/]+)\/?$/);
-                if (m && files[m[1]]) {
-                    location.hash = '#/collections/' + m[1] + '/entries/' + files[m[1]];
-                }
-            }
-            window.addEventListener('hashchange', redirect);
-            window.addEventListener('load', redirect);
-        })();
-    </script>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 </body>
 </html>
