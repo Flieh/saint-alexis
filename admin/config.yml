@@ -6,8 +6,8 @@ backend:
   auth_endpoint: auth
 
 locale: fr
-media_folder: assets/nouvelles
-public_folder: /assets/nouvelles
+media_folder: assets/jpg
+public_folder: /assets/jpg
 
 collections:
   - name: accueil
@@ -19,8 +19,6 @@ collections:
         label: Photos de l'accueil
         file: data/slides.json
         format: json
-        media_folder: /assets/archive
-        public_folder: /assets/archive
         fields:
           - { label: Ordre aléatoire, name: random, widget: boolean, default: true, hint: "Activé : les photos défilent dans un ordre aléatoire. Désactivé : elles défilent dans l'ordre de la liste (glisser pour réordonner)." }
           - label: Photos
@@ -31,7 +29,7 @@ collections:
             summary: "{{fields.image}}"
             hint: "Photos affichées dans le diaporama de l'accueil. Choisissez une photo déjà dans l'archive ou téléversez-en une nouvelle (JPG). Retirer une photo de la liste ne la supprime pas de l'archive."
             fields:
-              - { label: Photo, name: image, widget: image, choose_url: false }
+              - { label: Photo, name: image, widget: image, choose_url: false, media_folder: /assets/jpg, public_folder: /assets/jpg }
 
   - name: nouvelles
     label: Actualités
@@ -62,8 +60,6 @@ collections:
         label: Les cartes (PDF)
         file: data/carte.json
         format: json
-        media_folder: /assets/carte
-        public_folder: /assets/carte
         fields:
           - label: Cartes
             label_singular: Carte
@@ -73,4 +69,5 @@ collections:
             hint: "L'ordre de la liste est l'ordre du diaporama (glisser pour réordonner). L'image d'aperçu est créée automatiquement à partir du PDF, environ 1 minute après la publication."
             fields:
               - { label: Titre, name: title, widget: string }
-              - { label: PDF, name: pdf, widget: file, choose_url: false, hint: "Un nom de fichier identique à un PDF existant le remplace." }
+              - { label: PDF, name: pdf, widget: file, choose_url: false, media_folder: /assets/pdf, public_folder: /assets/pdf, hint: "Un nom de fichier identique à un PDF existant le remplace." }
+              - { label: Aperçu (automatique), name: image, widget: image, required: false, choose_url: false, media_folder: /assets/jpg, public_folder: /assets/jpg, hint: "Créé automatiquement à partir du PDF, ne pas modifier." }

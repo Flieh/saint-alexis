@@ -4,7 +4,8 @@ on:
   push:
     branches: [master]
     paths:
-      - 'assets/carte/*.pdf'
+      - 'assets/pdf/*.pdf'
+      - 'data/carte.json'
   workflow_dispatch:
 
 permissions:
@@ -27,36 +28,60 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           set -e
+          mkdir -p assets/jpg
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            ls assets/carte/*.pdf > /tmp/changed.txt
+            ls assets/pdf/*.pdf > /tmp/changed.txt
             : > /tmp/deleted.txt
           else
             base="$BEFORE"
             if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$base" 2>/dev/null; then
               base=$(git rev-parse HEAD^)
             fi
-            git diff --name-only --diff-filter=AM "$base" HEAD -- 'assets/carte/*.pdf' > /tmp/changed.txt
-            git diff --name-only --diff-filter=D "$base" HEAD -- 'assets/carte/*.pdf' > /tmp/deleted.txt
+            git diff --name-only --diff-filter=AM "$base" HEAD -- 'assets/pdf/*.pdf' > /tmp/changed.txt
+            git diff --name-only --diff-filter=D "$base" HEAD -- 'assets/pdf/*.pdf' > /tmp/deleted.txt
           fi
 
-          while IFS= read -r pdf; do
-            [ -n "$pdf" ] || continue
-            out="${pdf%.pdf}"
-            pdftoppm -jpeg -jpegopt quality=85 -r 150 -f 1 -l 1 -singlefile "$pdf" "$out"
-            echo "Generated $out.jpg"
-          done < /tmp/changed.txt
+          # Also generate any menu JPG that is missing
+          for pdf in assets/pdf/*.pdf; do
+            name=$(basename "${pdf%.pdf}")
+            [ -f "assets/jpg/$name.jpg" ] || echo "$pdf" >> /tmp/changed.txt
+          done
+
+          sort -u /tmp/changed.txt | while IFS= read -r pdf; do
+            [ -f "$pdf" ] || continue
+            name=$(basename "${pdf%.pdf}")
+            pdftoppm -jpeg -jpegopt quality=85 -r 150 -f 1 -l 1 -singlefile "$pdf" "assets/jpg/$name"
+            echo "Generated assets/jpg/$name.jpg"
+          done
 
           while IFS= read -r pdf; do
             [ -n "$pdf" ] || continue
-            rm -f "${pdf%.pdf}.jpg"
-            echo "Removed ${pdf%.pdf}.jpg"
+            name=$(basename "${pdf%.pdf}")
+            rm -f "assets/jpg/$name.jpg"
+            echo "Removed assets/jpg/$name.jpg"
           done < /tmp/deleted.txt
+
+      - name: Point each menu entry at its preview JPG
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = 'data/carte.json'
+          d = json.load(open(p, encoding='utf-8'))
+          for m in d.get('menus', []):
+              name = os.path.basename(m.get('pdf', ''))[:-4]
+              jpg = '/assets/jpg/%s.jpg' % name
+              if name and os.path.exists(jpg[1:]):
+                  m['image'] = jpg
+          with open(p, 'w', encoding='utf-8') as f:
+              json.dump(d, f, indent=2, ensure_ascii=False)
+              f.write('\n')
+          PY
 
       - name: Commit JPGs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/carte
+          git add -A assets/jpg data/carte.json
           if git diff --cached --quiet; then
             echo "No JPG changes"
             exit 0

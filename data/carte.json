@@ -2,23 +2,28 @@
   "menus": [
     {
       "title": "Carte 1",
-      "pdf": "/assets/carte/carte-1.pdf"
+      "pdf": "/assets/pdf/carte-1.pdf",
+      "image": "/assets/jpg/carte-1.jpg"
     },
     {
       "title": "Carte 2",
-      "pdf": "/assets/carte/carte-2.pdf"
+      "pdf": "/assets/pdf/carte-2.pdf",
+      "image": "/assets/jpg/carte-2.jpg"
     },
     {
       "title": "Carte 3",
-      "pdf": "/assets/carte/carte-3.pdf"
+      "pdf": "/assets/pdf/carte-3.pdf",
+      "image": "/assets/jpg/carte-3.jpg"
     },
     {
       "title": "Carte 4",
-      "pdf": "/assets/carte/carte-4.pdf"
+      "pdf": "/assets/pdf/carte-4.pdf",
+      "image": "/assets/jpg/carte-4.jpg"
     },
     {
       "title": "Carte 5",
-      "pdf": "/assets/carte/carte-5.pdf"
+      "pdf": "/assets/pdf/carte-5.pdf",
+      "image": "/assets/jpg/carte-5.jpg"
     }
   ]
 }

@@ -87,7 +87,7 @@ $(function () {
       var $slides = $('.slides');
       (data.menus || []).forEach(function (menu) {
         var pdf = menu.pdf.replace(/^\//, '');
-        var jpg = pdf.replace(/\.pdf$/i, '.jpg');
+        var jpg = pdf.replace(/^assets\/pdf\//, 'assets/jpg/').replace(/\.pdf$/i, '.jpg');
         $slides.append(
           $('<a target="_blank">').attr('href', pdf).append($('<img>').attr('src', jpg))
         );
