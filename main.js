@@ -59,6 +59,30 @@ $(function () {
     $('#plan-acces button').on('click', function () {
       updateButtons('#plan-acces');
       $('main').html(plan);
+      showPlan();
+    });
+
+    $(document).on('click', '.mentions-link', function (e) {
+      e.preventDefault();
+      $('#nav-list button').removeClass('btn-default').addClass('btn-primary');
+      $.get('pages/mentions.html').then(function (html) {
+        $('main').html(html);
+      });
+    });
+    $(document).on('click', '#maps-reset', function (e) {
+      e.preventDefault();
+      localStorage.removeItem('maps-consent');
+      $(this).replaceWith('Consentement retiré.');
+    });
+  }
+
+  // Google Maps iframes only load after the visitor consents.
+  function showPlan() {
+    function load() {
+      $('#maps-consent').attr('hidden', true);
+      $('iframe[data-src]').each(function () {
+        $(this).attr('src', $(this).attr('data-src')).removeAttr('data-src');
+      });
       $('.flexslider').flexslider({
         selector: '.slides > div',
         controlNav: false,
@@ -66,6 +90,14 @@ $(function () {
         animation: 'slide'
       });
       $('.flexslider').removeClass('hidden');
+    }
+    var ok = false;
+    try { ok = localStorage.getItem('maps-consent') === 'yes'; } catch (e) {}
+    if (ok) { load(); return; }
+    $('#maps-consent').removeAttr('hidden');
+    $('#maps-accept').on('click', function () {
+      try { localStorage.setItem('maps-consent', 'yes'); } catch (e) {}
+      load();
     });
   }
 
