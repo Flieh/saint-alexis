@@ -77,6 +77,7 @@ $(function () {
       $('#nav-list button').removeClass('btn-default').addClass('btn-primary');
       $.get('pages/mentions.html').then(function (html) {
         $('main').html(html);
+        window.scrollTo(0, 0);
       });
     });
     $(document).on('click', '#maps-reset', function (e) {
