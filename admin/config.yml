@@ -12,6 +12,8 @@ public_folder: /assets/nouvelles
 collections:
   - name: accueil
     label: Accueil
+    editor:
+      preview: false
     files:
       - name: slides
         label: Photos de l'accueil
@@ -33,6 +35,8 @@ collections:
 
   - name: nouvelles
     label: Actualités
+    editor:
+      preview: false
     files:
       - name: nouvelles
         label: Nos nouvelles
@@ -51,6 +55,8 @@ collections:
 
   - name: carte
     label: La carte
+    editor:
+      preview: false
     files:
       - name: carte
         label: Les cartes (PDF)
