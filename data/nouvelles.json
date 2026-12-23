@@ -1,3 +1,18 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "body": "Bonjour et bienvenu au Restaurant Saint Alexis"
+        },
+        {
+          "type": "image",
+          "image": "/assets/jpg/stal00027.jpg"
+        }
+      ],
+      "title": " ",
+      "date": "2026-12-23"
+    }
+  ]
 }
