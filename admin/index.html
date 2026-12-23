@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>Administration - Saint Alexis</title>
+    <style>
+        /* Compact list rows in the CMS (selectors rely on Decap's emotion labels) */
+        [class*="SortableListItem"] { margin-top: 6px !important; }
+        [class*="SortableListItem"]:first-of-type { margin-top: 26px !important; }
+        [class*="StyledListItemTopBar"] { height: 16px !important; }
+        [class*="StyledListItemTopBar"] svg { transform: scale(0.8); }
+        [class*="NestedObjectLabel"] { padding: 4px 13px !important; line-height: 1.2; }
+    </style>
 </head>
 <body>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
