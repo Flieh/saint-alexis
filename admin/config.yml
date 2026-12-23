@@ -20,13 +20,14 @@ collections:
         media_folder: /assets/archive
         public_folder: /assets/archive
         fields:
+          - { label: Ordre aléatoire, name: random, widget: boolean, default: true, hint: "Activé : les photos défilent dans un ordre aléatoire. Désactivé : elles défilent dans l'ordre de la liste (glisser pour réordonner)." }
           - label: Photos
             label_singular: Photo
             name: slides
             widget: list
             add_to_top: true
             summary: "{{fields.image}}"
-            hint: "Photos affichées dans le diaporama de l'accueil (ordre aléatoire). Choisissez une photo déjà dans l'archive ou téléversez-en une nouvelle (JPG). Retirer une photo de la liste ne la supprime pas de l'archive."
+            hint: "Photos affichées dans le diaporama de l'accueil. Choisissez une photo déjà dans l'archive ou téléversez-en une nouvelle (JPG). Retirer une photo de la liste ne la supprime pas de l'archive."
             fields:
               - { label: Photo, name: image, widget: image, choose_url: false }
 

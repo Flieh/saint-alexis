@@ -27,12 +27,12 @@ $(function () {
     });
   });
 
-  function initSlider(selector) {
+  function initSlider(selector, randomize) {
     $('.flexslider').flexslider({
       selector: selector,
       controlNav: false,
       directionNav: false,
-      randomize: true
+      randomize: randomize
     });
     $('.flexslider').removeClass('hidden');
   }
@@ -76,7 +76,7 @@ $(function () {
       (data.slides || []).forEach(function (slide) {
         $slides.append($('<img>').attr('src', slide.image.replace(/^\//, '')));
       });
-      initSlider('.slides > img');
+      initSlider('.slides > img', data.random !== false);
     });
   }
 
