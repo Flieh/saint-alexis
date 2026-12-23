@@ -90,3 +90,15 @@ collections:
               - { label: Titre, name: title, widget: string }
               - { label: PDF, name: pdf, widget: file, choose_url: false, media_folder: /assets/pdf, public_folder: /assets/pdf, hint: "Un nom de fichier identique à un PDF existant le remplace." }
               - { label: Aperçu (automatique), name: image, widget: image, required: false, choose_url: false, media_folder: /assets/jpg, public_folder: /assets/jpg, hint: "Créé automatiquement à partir du PDF, ne pas modifier." }
+
+  - name: horaires
+    label: Horaires
+    editor:
+      preview: false
+    files:
+      - name: horaires
+        label: Mise à jour des horaires
+        file: data/horaires-refresh.json
+        format: json
+        fields:
+          - { label: Mettre à jour maintenant, name: refresh, widget: boolean, default: false, hint: "Les horaires viennent de Google et sont mis à jour chaque jour. Pour forcer une mise à jour immédiate : changez cet interrupteur (activé ou désactivé, peu importe), puis cliquez sur Publier. Les nouveaux horaires apparaissent sur le site environ 2 minutes plus tard." }

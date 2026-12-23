@@ -114,6 +114,12 @@ $(function () {
 
   // Slider photos are chosen through /admin and stored in data/slides.json.
   function renderSlides() {
+    $.getJSON('data/horaires.json').then(function (data) {
+      var $h = $('#horaires');
+      (data.hours || []).forEach(function (line) {
+        $h.append($('<br/>')).append(document.createTextNode(line));
+      });
+    });
     $.getJSON('data/slides.json').then(function (data) {
       var $slides = $('.slides');
       (data.slides || []).forEach(function (slide) {
