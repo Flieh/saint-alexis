@@ -27,11 +27,11 @@ $(function () {
     });
   });
 
-  // Notice shown on first load, auto-dismissed after 5 seconds.
+  // Notice shown on first load, auto-dismissed after 10 seconds.
   (function () {
     var $n = $('<div id="legal-popup"><a href="#" class="mentions-link">Mentions légales et confidentialité</a><button type="button" aria-label="Fermer">&times;</button></div>');
     $('body').append($n);
-    var t = setTimeout(close, 5000);
+    var t = setTimeout(close, 10000);
     function close() { clearTimeout(t); $n.remove(); }
     $n.find('button').on('click', close);
     $n.find('a').on('click', close);
