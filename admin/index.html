@@ -15,6 +15,23 @@
     </style>
 </head>
 <body>
+    <script>
+        // Show only the file name (not the folder path) in collapsed list rows.
+        (function () {
+            function shorten() {
+                document.querySelectorAll('[class*="NestedObjectLabel"]').forEach(function (el) {
+                    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                    var n;
+                    while ((n = w.nextNode())) {
+                        if (n.nodeValue.indexOf('/') !== -1) {
+                            n.nodeValue = n.nodeValue.split('/').pop();
+                        }
+                    }
+                });
+            }
+            new MutationObserver(shorten).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+        })();
+    </script>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 </body>
 </html>
