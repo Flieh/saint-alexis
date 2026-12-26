@@ -1,9 +1,10 @@
 {
   "name": "saint-alexis",
   "version": "1.0.0",
-  "description": "",
+  "description": "Site du restaurant Saint Alexis, Kaysersberg",
   "main": "index.html",
   "scripts": {
+    "start": "browser-sync start --server --files \"**/*.html, css/*.css, main.js, data/*.json\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
