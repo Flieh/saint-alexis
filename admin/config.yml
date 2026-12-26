@@ -1,7 +1,7 @@
 backend:
   name: github
   repo: Flieh/saint-alexis
-  branch: master
+  branch: dev
   base_url: https://api.netlify.com
   auth_endpoint: auth
 
